@@ -1,70 +1,119 @@
 # Bond and Submit Validator Request
 
-After your validator node is running and fully synchronized with the PGB Testnet, the next step is to create your validator account, receive Testnet PGC, bond the required amount, register your Session Keys Hex on-chain, and submit your validator request.
+This guide explains how to create a validator account, receive Testnet PGC, bond the required amount, register session keys on-chain, and submit a validator request on the Persian Gulf Blockchain Public Testnet.
 
-The six validator session keys must already be generated and inserted into your validator node as described in the previous steps.
+[Documentation Home](../README.md)
 
-## 1. Create Your Validator Account
+## 1. Prerequisites
 
-Install the **Polkadot.js Extension** in your browser.
+Before proceeding, ensure that:
 
-Open the extension and select:
+- Your PGB validator node is running.
+- Your node is fully synchronized with the PGB Public Testnet.
+- All six required session keys have been generated and inserted into the validator keystore.
+- You have securely recorded the corresponding public keys.
+- Your validator server has a stable internet connection.
 
-**Create new account**
+## 2. Install PGB Signer
 
-Create a new account for your PGB Validator.
+PGB Signer is the official browser extension for account management and transaction signing on the PGB Public Testnet.
+
+Download the official Chrome extension:
+
+[Download PGB Signer](https://github.com/PGBOfficial/pgb-signer/releases/download/v0.64.1-pgb-testnet.2/pgb-signer-release-chrome.zip)
+
+Installation instructions:
+
+1. Download and extract the ZIP file.
+2. Open Google Chrome.
+3. Navigate to `chrome://extensions`.
+4. Enable Developer mode.
+5. Select **Load unpacked**.
+6. Select the extracted directory containing `manifest.json`.
+7. Open PGB Signer.
+
+For additional information:
+
+[PGB Signer Documentation](https://github.com/PGBOfficial/pgb-signer)
+
+## 3. Create Your Validator Account
+
+Open PGB Signer and create a new account dedicated to your PGB validator.
 
 During account creation:
 
 1. Save your recovery phrase securely and offline.
-2. Choose a name for the account.
+2. Choose a name for your validator account.
 3. Set a strong password.
-4. Complete the account creation.
+4. Complete account creation.
 
-> Never share your recovery phrase, private key, password, or validator secret phrases with PGB or any third party.
+Use a dedicated Testnet account.
 
-## 2. Add Your Account to PGB Explorer
+Never import recovery phrases associated with real financial assets.
 
-Open the PGB Explorer:
+Never share your recovery phrase, private key, password, or validator secret phrases with PGB or any third party.
 
-**https://explorer.persiangulfchain.com**
+## 4. Connect Your Account to PGB Explorer
 
-Make sure the Polkadot.js Extension is enabled.
+Open the official PGB Explorer:
+
+https://explorer.persiangulfchain.com
+
+Ensure that PGB Signer is enabled.
+
+Confirm that the Explorer is connected to the Persian Gulf Blockchain Public Testnet.
+
+Official RPC endpoint:
+
+```text
+wss://rpc.persiangulfchain.com
+```
 
 Navigate to:
 
 **Accounts → My Accounts**
 
-Allow the Explorer to access your extension accounts when requested.
+Allow the Explorer to access your PGB Signer accounts when requested.
 
 Your validator account should now appear under **My Accounts**.
 
-## 3. Submit Your Account Address to PGB
+## 5. Submit Your Public Account Address to PGB
 
 Copy the public address of your validator account from **My Accounts**.
 
-Send this public address to PGB for validator approval.
+Submit this public address to PGB through an official communication channel for validator approval.
 
-Only your public account address is required.
+Only your public account address is required at this stage.
 
-## 4. Receive Testnet PGC
+Never submit:
 
-After your validator request is approved, PGB will transfer:
+- Recovery phrases.
+- Private keys.
+- Passwords.
+- Validator secret phrases.
+- Keystore files.
+
+## 6. Receive Testnet PGC
+
+After your validator funding request is approved, PGB will transfer:
 
 **100,100 PGC**
 
-to your approved account.
+to your approved validator account.
 
 Current Testnet allocation:
 
-- **100,000 PGC** — Validator Bond
-- **100 PGC** — Available for transaction fees and validator operations
+| Purpose | Amount |
+|---|---:|
+| Validator Bond | 100,000 PGC |
+| Transaction Fees and Validator Operations | 100 PGC |
+| Total Allocation | 100,100 PGC |
 
 Testnet PGC has no monetary value.
 
-The required Testnet Bond may be adjusted in the future based on Public Testnet results and validator feedback.
+The required Testnet Bond and allocation may be adjusted in the future based on Public Testnet results and validator feedback.
 
-## 5. Verify Your Balance
+## 7. Verify Your Balance
 
 Navigate to:
 
@@ -72,7 +121,9 @@ Navigate to:
 
 Confirm that the Testnet PGC has arrived before continuing.
 
-## 6. Bond Your PGC
+Ensure that the correct validator account has received the allocation.
+
+## 8. Bond Your PGC
 
 Navigate to:
 
@@ -84,111 +135,181 @@ Select:
 
 Select the validator account that received the Testnet PGC.
 
-Enter:
+Enter the following Bond amount:
 
 **100,000 PGC**
 
-as the Bond amount.
-
-For:
-
-**Reward Destination**
-
-select:
+For **Reward Destination**, select:
 
 **Staked**
 
 Keep the remaining PGC available for transaction fees and validator operations.
 
-Review the information, sign the transaction using your Polkadot.js account, and submit it.
+Review the transaction information.
 
-Wait until the Bond transaction is finalized.
+Sign the transaction using PGB Signer and submit it.
 
-## 7. Verify Your Bond
+Wait until the transaction is finalized and confirm that it was executed successfully.
+
+## 9. Verify Your Bond
 
 Return to:
 
 **Network → Staking → Accounts**
 
-Confirm that your account shows the bonded amount correctly.
+Confirm that your validator account displays the correct bonded amount.
 
-Your validator account is now bonded.
+Expected bonded amount:
 
-## 8. Register Your Session Keys Hex
+**100,000 PGC**
 
-Your six Session Keys were already generated and inserted into your validator node during the previous setup steps.
+Do not continue if the Bond transaction failed.
 
-You should also have the **Session Keys Hex** associated with those six keys.
+## 10. Prepare Your Session Keys Hex
 
-The Hex is a long value beginning with:
+The six session keys required by the PGB validator are:
 
-`0x...`
+- BABE
+- GRANDPA
+- ImOnline
+- Mixnet
+- Authority Discovery
+- BEEFY
 
-Now register this Hex on-chain using your bonded validator account.
+The combined Session Keys Hex must correspond exactly to the public keys stored in your validator node keystore.
 
-In the PGB Explorer navigate to:
+The combined value must follow the SessionKeys encoding and field order defined by the current PGB Runtime.
+
+The complete hexadecimal value begins with:
+
+```text
+0x...
+```
+
+Do not concatenate public keys based only on their order in the key generation or insertion documentation.
+
+The runtime-defined field order must be confirmed before constructing the combined Session Keys Hex.
+
+If you have not obtained a verified Session Keys Hex corresponding to your existing validator keystore, contact PGB through an official communication channel before continuing.
+
+Only public session key information may be shared.
+
+Never share private session keys, secret phrases, or keystore files.
+
+## 11. Register Your Session Keys On-Chain
+
+In PGB Explorer, navigate to:
 
 **Developer → Extrinsics**
 
-Then:
+Complete the following steps:
 
-1. Select your bonded Validator account under **using the selected account**.
-2. Under **submit the following extrinsic**, select:
-
-   **`session`**
-
-3. Select the function:
-
-   **`setKeys(keys, proof)`**
-
-4. In the **keys** field, paste your complete Session Keys Hex beginning with:
-
-   **`0x...`**
-
-5. In the **proof** field, enter:
-
-   **`0x`**
-
-6. Carefully verify the account and Session Keys Hex.
+1. Select your bonded validator account.
+2. Select the `session` pallet.
+3. Select `setKeys(keys, proof)`.
+4. Paste your complete verified Session Keys Hex into the **keys** field.
+5. Enter `0x` in the **proof** field.
+6. Carefully review the account and Session Keys Hex.
 7. Select **Submit Transaction**.
-8. Sign the transaction using your Polkadot.js Extension.
+8. Review and sign the transaction using PGB Signer.
 9. Wait until the transaction is finalized.
+10. Confirm successful execution.
 
-> Do not modify, shorten, or separate the Session Keys Hex.
+Expected extrinsic:
 
-## 9. Submit Your Validator Request
+```text
+session.setKeys(keys, proof)
+```
 
-After the Session Keys Hex has been registered successfully, remain in:
+Do not modify, shorten, or separate the verified Session Keys Hex.
+
+## 12. Submit Your Validator Request
+
+After successful session key registration, navigate to:
 
 **Developer → Extrinsics**
 
-Using the same bonded Validator account:
+Using the same bonded validator account:
 
-1. Select:
-
-   **`staking`**
-
-2. Select:
-
-   **`validate(prefs)`**
-
-3. Set your Validator preferences as required by the current PGB Testnet validator policy.
+1. Select the `staking` pallet.
+2. Select `validate(prefs)`.
+3. Set your validator preferences according to the current PGB Testnet validator policy.
 4. Review the transaction.
 5. Select **Submit Transaction**.
-6. Sign using your Validator account.
+6. Sign the transaction using PGB Signer.
 7. Wait until the transaction is finalized.
+8. Confirm successful execution.
 
-## 10. Final Verification
+Expected extrinsic:
+
+```text
+staking.validate(prefs)
+```
+
+Successful execution registers your intention to participate as a validator.
+
+It does not guarantee immediate inclusion in the active validator set.
+
+## 13. Verify Transaction Results
+
+Review the finalized transactions and their associated events in PGB Explorer.
+
+Confirm that the Bond, Session Key registration, and Validator registration transactions were executed successfully.
+
+A finalized transaction may still contain an execution failure.
+
+Check the transaction events for:
+
+```text
+system.ExtrinsicSuccess
+```
+
+If the transaction contains:
+
+```text
+system.ExtrinsicFailed
+```
+
+Review the reported error before submitting another transaction.
+
+## 14. Final Verification
 
 Confirm that:
 
-- Your Validator Node is online.
+- Your validator node is online.
 - Your node is fully synchronized.
-- **100,000 PGC** is bonded.
-- Your Session Keys Hex has been registered through `session.setKeys`.
-- Your `staking.validate` transaction has been finalized.
-- Your Validator account appears correctly in the PGB Staking interface.
+- Your validator account is connected through PGB Signer.
+- 100,000 PGC is bonded.
+- Your Session Keys Hex has been registered successfully.
+- Your `staking.validate` transaction has been executed successfully.
+- Your validator account appears in the PGB Staking interface.
+- Your validator node remains connected to the network.
 
-Your PGB Testnet Validator registration request is now complete.
+Your PGB Testnet validator registration request is now complete.
 
-PGB will review the validator status before activation in the active validator set.
+PGB will review your validator status.
+
+Activation remains subject to the current runtime staking rules, validator selection process, and applicable Testnet validator policy.
+
+## 15. Next Step
+
+Continue with:
+
+[Validator Operations and Security](operations-and-security.md)
+
+Keep your validator node online and monitor its synchronization, connectivity, and operational status.
+
+## Official Resources
+
+- [PGB Website](https://persiangulfchain.com)
+- [PGB Explorer](https://explorer.persiangulfchain.com)
+- [PGB Signer](https://github.com/PGBOfficial/pgb-signer)
+- [PGB Signer Releases](https://github.com/PGBOfficial/pgb-signer/releases)
+- [PGB Documentation](https://github.com/PGBOfficial/PGB-Docs)
+- [Official Network Repository](https://github.com/PGBOfficial/persian-gulf-blockchain)
+
+---
+
+**Persian Gulf Blockchain | PGB**
+
+**Public Testnet — Validator Bonding and Registration Guide**
